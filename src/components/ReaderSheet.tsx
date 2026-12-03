@@ -3,7 +3,7 @@ import { FS_MAX, FS_MIN, type Mode, type ReaderSettings, type Tone } from '../li
 import { Check, Close } from './icons';
 
 const TONES: { v: Tone; label: string; swatch: string }[] = [
-  { v: 'light', label: 'Terang', swatch: '#f5f5f7' },
+  { v: 'light', label: 'Standar', swatch: '#f5f5f7' },
   { v: 'sepia', label: 'Sepia', swatch: '#f2e8d2' },
 ];
 const MODES: { v: Mode; label: string }[] = [{ v: 'lengkap', label: 'Lengkap' }, { v: 'cepat', label: 'Cepat' }];

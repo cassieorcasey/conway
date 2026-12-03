@@ -38,7 +38,35 @@
   --grad-path: linear-gradient(180deg, var(--dh-sky) 0%, var(--dh-purple) 50%, var(--dh-indigo) 100%);     /* jalur peta yang sudah dilewati */
   --grad-veil: linear-gradient(135deg, rgba(241, 229, 246, 0.5) 0%, rgba(183, 211, 244, 0.5) 100%); /* kartu sorotan */
   --ease: 180ms ease-out;
-  color-scheme: light;
+  --bg-solid: #ffffff; /* permukaan padat (laci, kartu aktif) */
+  --bg-hover: rgba(255, 255, 255, 0.6);
+  --cta-hover: #47579f;
+  color-scheme: light dark;
+}
+
+/* Tema gelap: otomatis mengikuti perangkat */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-canvas: #111114;
+    --bg-surface-elevated: linear-gradient(180deg, #1e1e24 0%, #1a1a1f 100%);
+    --bg-solid: #1a1a1f;
+    --bg-hover: rgba(255, 255, 255, 0.05);
+    --border-subtle: rgba(255, 255, 255, 0.09);
+    --border-sheen-top: inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
+    --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3), 0 4px 12px rgba(0, 0, 0, 0.2);
+    --sheet-shadow: 0 0 0 1px var(--border-subtle), var(--border-sheen-top), 0 1px 2px rgba(0, 0, 0, 0.3), 0 16px 40px -16px rgba(0, 0, 0, 0.6);
+    --text-primary: #f2f2f5;
+    --text-secondary: #a8a8b3;
+    --text-tertiary: #7d7d88;
+    --accent-strong: #5261ab;
+    --text-accent: #aab5ea;
+    --accent-surface: rgba(113, 129, 200, 0.16);
+    --status-done: #3f8a6c;
+    --track-line-default: #34343c;
+    --pill-bg: rgba(255, 255, 255, 0.07);
+    --cta-hover: #5f6fbb;
+    --grad-veil: linear-gradient(135deg, rgba(113, 129, 200, 0.16) 0%, rgba(183, 211, 244, 0.1) 100%);
+  }
 }
 
 /* ───────── Dasar ───────── */
@@ -159,7 +187,7 @@ a { color: inherit; }
   transition: background-color 0.3s ease-out, border-color 0.3s ease-out, color 0.3s ease-out;
 }
 .tnode.done { background: var(--status-done); border-color: var(--status-done); color: var(--on-done); }
-.tnode.active { border: 2px solid var(--accent-primary); background: #fff; }
+.tnode.active { border: 2px solid var(--accent-primary); background: var(--bg-solid); }
 .tnode-core { width: 12px; height: 12px; border-radius: 50%; background: var(--accent-strong); }
 /* Soft Breathing Pulse: cincin luar 1 → 1,35 sambil memudar 0,35 → 0, siklus 3,2 detik. */
 .tnode.active::after, .phase.current .phase-node::after {
@@ -174,8 +202,8 @@ a { color: inherit; }
   margin-right: 2px; padding: 10px 14px; border-radius: 14px; text-align: left;
   transition: background-color 0.2s ease-out, box-shadow 0.2s ease-out;
 }
-.tcard:hover { background: rgba(255, 255, 255, 0.6); }
-.stop.active .tcard { background: #fff; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.06), 0 4px 20px rgba(0, 0, 0, 0.04); }
+.tcard:hover { background: var(--bg-hover); }
+.stop.active .tcard { background: var(--bg-solid); box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.06), 0 4px 20px rgba(0, 0, 0, 0.04); }
 .tcard-sel {
   position: absolute; inset: 0; z-index: -1; border-radius: inherit;
   background: var(--accent-surface); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--accent-primary) 45%, transparent);
@@ -256,7 +284,7 @@ a { color: inherit; }
    iPhone/tablet: bottom sheet 85vh. Isi sama: meta tahap, judul Literata, langkah, sumber, tombol selesai. */
 .drawer {
   position: sticky; top: var(--topbar-h); z-index: 1; height: calc(100dvh - var(--topbar-h));
-  display: flex; flex-direction: column; background: #fff; box-shadow: none;
+  display: flex; flex-direction: column; background: var(--bg-solid); box-shadow: none;
   border-left: 1px solid var(--border-subtle);
 }
 .drawer .sheet-scroll { --pad: clamp(28px, 5vw, 72px); padding: 0 var(--pad); }
@@ -283,7 +311,7 @@ a { color: inherit; }
 
 .d-action {
   position: sticky; bottom: 0; z-index: 2; margin: 28px -22px 0; padding: 14px 22px calc(14px + env(safe-area-inset-bottom));
-  background: linear-gradient(to bottom, rgba(255, 255, 255, 0), #fff 34%);
+  background: linear-gradient(to bottom, transparent, var(--bg-solid) 34%);
 }
 .drawer .d-action { margin-left: 0; margin-right: 0; padding-left: 0; padding-right: 0; padding-bottom: 22px; }
 .d-cta {
@@ -292,7 +320,7 @@ a { color: inherit; }
   box-shadow: var(--border-sheen-top), 0 1px 2px rgba(24, 24, 27, 0.12), 0 6px 18px -8px rgba(82, 97, 171, 0.55);
   transition: background-color 0.2s ease-out, box-shadow 0.2s ease-out, transform 0.15s ease-out;
 }
-.d-cta:hover { background: #47579f; }
+.d-cta:hover { background: var(--cta-hover); }
 .d-cta.saved { background: var(--status-done); box-shadow: var(--border-sheen-top); cursor: default; }
 .d-cta.ghost { background: transparent; color: var(--text-accent); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--accent-primary) 45%, transparent); }
 .d-cta.ghost:hover { background: var(--accent-surface); }
@@ -325,7 +353,7 @@ a { color: inherit; }
 
 /* ───────── Pembaca materi (buku) ─────────
    Satu kolom selebar ~65 karakter. Serif untuk bacaan, sistem untuk kontrol, mono untuk kode.
-   Token --r-* terpisah dari token aplikasi supaya tema baca (Terang atau Sepia) bisa diganti per pembaca. */
+   Token --r-* terpisah dari token aplikasi supaya tema baca (Standar atau Sepia) bisa diganti per pembaca. */
 .reader {
   --r-bg: #f5f5f7; --r-fg: #1d1d1f; --r-muted: #5c5c66; --r-line: rgba(0, 0, 0, 0.06); --r-track: #dcdce2;
   --r-accent: #7181c8; --r-ink: #5261ab; --r-btn: #5261ab; --r-on-accent: #ffffff; --r-tint: rgba(241, 229, 246, 0.65);
@@ -337,6 +365,17 @@ a { color: inherit; }
   --r-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', 'Helvetica Neue', Arial, sans-serif;
   --r-mono: var(--mono);
   color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  .reader:not([data-tone="sepia"]) {
+    --r-bg: #111114; --r-fg: #ececf0; --r-muted: #a8a8b3; --r-line: rgba(255, 255, 255, 0.08); --r-track: #34343c;
+    --r-accent: #8f9de0; --r-ink: #aab5ea; --r-btn: #5261ab; --r-on-accent: #ffffff; --r-tint: rgba(113, 129, 200, 0.16);
+    --r-elev: linear-gradient(180deg, #1e1e24 0%, #1a1a1f 100%); --r-elev-hover: linear-gradient(180deg, #24242b 0%, #1e1e24 100%);
+    --r-sheen: inset 0 1px 0 0 rgba(255, 255, 255, 0.05); --r-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 4px 12px rgba(0, 0, 0, 0.2);
+    --r-code: #22222a; --r-hl: rgba(241, 207, 237, 0.18);
+    --r-k: #aab5ea; --r-s: #7fc7a6; --r-c: #9a9aa6; --r-n: #e0a6d6; --r-f: #9fb0f0;
+    color-scheme: dark;
+  }
 }
 .reader[data-tone="sepia"] {
   --r-bg: #f2e8d2; --r-fg: #3a2e20; --r-muted: #6f5f49; --r-line: rgba(58, 46, 32, 0.1); --r-track: #dccfae;
